@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Generator - Zaika / Business Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="logo">🧾 <span>INVOICE</span> PRO</div>
+<button class="btn-yellow" onclick="window.print()">🖨️ Print / PDF</button>
+</header>
+
+<div class="container">
+
+<div class="top-card">
+<div>
+<h2>Apna Business Invoice Banao</h2>
+<p>2 minute me professional invoice, customer ko WhatsApp pe bhejo!</p>
+</div>
+<div class="inv-no">
+<label>Invoice No.</label>
+<input type="text" id="invNo" value="INV-001">
+</div>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<h3>🏪 Apki Dukan / Business</h3>
+<input type="text" id="shopName" placeholder="Dukan ka Naam - Jaise: Zaika Express" value="Zaika Express">
+<input type="text" id="shopPhone" placeholder="Phone - 0300-1234567" value="0300-1234567">
+<input type="text" id="shopAddress" placeholder="Address - Karachi" value="Main Bazaar, Karachi">
+</div>
+
+<div class="card">
+<h3>👤 Customer Ka Naam</h3>
+<input type="text" id="custName" placeholder="Customer Ka Naam" value="Ahmed Khan">
+<input type="text" id="custPhone" placeholder="Customer Phone" value="0312-9876543">
+<input type="date" id="invDate">
+</div>
+</div>
+
+<div class="card">
+<h3>🛒 Items Add Karo</h3>
+<div class="add-row">
+<input type="text" id="itemName" placeholder="Item ka naam - Biryani, Burger...">
+<input type="number" id="itemQty" placeholder="Qty" value="1">
+<input type="number" id="itemPrice" placeholder="Price Rs">
+<button class="btn-green" onclick="addItem()">+ Add</button>
+</div>
+<div class="quick-btns">
+<button onclick="quickAdd('Chicken Biryani',380)">🍛 Biryani Rs 380</button>
+<button onclick="quickAdd('Zinger Burger',450)">🍔 Zinger Rs 450</button>
+<button onclick="quickAdd('Pizza Large',999)">🍕 Pizza Rs 999</button>
+<button onclick="quickAdd('Cold Drink',120)">🥤 Cold Drink Rs 120</button>
+<button onclick="quickAdd('Shawarma',350)">🌯 Shawarma Rs 350</button>
+</div>
+
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+<tbody id="itemList"></tbody>
+</table>
+<p id="emptyMsg" style="text-align:center;padding:15px;opacity:.6">Abhi koi item nahi hai, upar se add karo!</p>
+</div>
+
+<div class="grid-2">
+<div class="card">
+<h3>💰 Discount & Tax</h3>
+<label>Discount %</label>
+<input type="number" id="discount" value="0" oninput="calcTotal()">
+<label>Tax % (GST)</label>
+<input type="number" id="tax" value="0" oninput="calcTotal()">
+<label>Note</label>
+<input type="text" id="note" placeholder="Shukriya! Phir zaroor aayega!" value="Shukriya! Phir Zaroor Aaiyega!">
+</div>
+
+<div class="card total-card">
+<h3>🧾 Total Bill</h3>
+<p>Sub Total: <b>Rs <span id="subTotal">0</span></b></p>
+<p>Discount: <b style="color:#dc2626">- Rs <span id="discAmt">0</span></b></p>
+<p>Tax: <b style="color:#16a34a">+ Rs <span id="taxAmt">0</span></b></p>
+<h1 style="font-size:38px">Total: Rs <span id="grandTotal">0</span></h1>
+<button class="btn-yellow" onclick="generateInvoice()" style="width:100%;margin-top:10px">✅ Invoice Banao</button>
+<button class="btn-green" onclick="shareWhatsApp()" style="width:100%;margin-top:10px">📱 WhatsApp Pe Bhejo</button>
+<button class="btn-white" onclick="clearAll()" style="width:100%;margin-top:10px">🗑️ Naya Invoice</button>
+</div>
+</div>
+
+<!-- PREVIEW -->
+<div class="card" id="previewBox" style="display:none">
+<h3>👀 Invoice Preview - Yehi Print Hoga</h3>
+<div id="invoicePreview" class="invoice-paper"></div>
+</div>
+
+</div>
+
+<footer>© 2026 Invoice Pro | Made in Pakistan 🇵🇰</footer>
+<script src="script.js"></script>
+</body>
+</html>
